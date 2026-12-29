@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
   var labels_by_text = {};
   var li = document.getElementsByClassName("tab-label");
   const urlParams = new URLSearchParams(window.location.search);
@@ -25,4 +25,4 @@ document.addEventListener("DOMContentLoaded", function () {
       label.previousSibling.checked = true;
     }
   }
-}, false);
+});
