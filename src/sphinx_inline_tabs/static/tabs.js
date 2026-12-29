@@ -1,6 +1,5 @@
-var labels_by_text = {};
-
-function ready() {
+document.addEventListener("DOMContentLoaded", function () {
+  var labels_by_text = {};
   var li = document.getElementsByClassName("tab-label");
   const urlParams = new URLSearchParams(window.location.search);
   const tabs = urlParams.getAll("tabs");
@@ -15,16 +14,15 @@ function ready() {
   }
 
   for (const tab of tabs) {
-    for (label of labels_by_text[tab]) {
+    for (const label of labels_by_text[tab]) {
       label.previousSibling.checked = true;
     }
   }
-}
 
-function onLabelClick() {
-  // Activate other labels with the same text.
-  for (label of labels_by_text[this.textContent]) {
-    label.previousSibling.checked = true;
+  function onLabelClick() {
+    // Activate other labels with the same text.
+    for (const label of labels_by_text[this.textContent]) {
+      label.previousSibling.checked = true;
+    }
   }
-}
-document.addEventListener("DOMContentLoaded", ready, false);
+}, false);
